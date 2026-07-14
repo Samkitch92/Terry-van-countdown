@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terry's Van Countdown</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#f7b500,#ffde59);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    max-width:650px;
+}
+
+h1{
+    margin:0;
+    font-size:42px;
+}
+
+h2{
+    color:#555;
+    margin-bottom:30px;
+}
+
+.emoji{
+    font-size:70px;
+}
+
+.timer{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin:30px 0;
+}
+
+.box{
+    background:#222;
+    color:white;
+    padding:18px;
+    border-radius:12px;
+    min-width:90px;
+}
+
+.number{
+    font-size:40px;
+    font-weight:bold;
+}
+
+.label{
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.footer{
+    font-size:20px;
+    color:#444;
+    margin-top:20px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<div class="emoji">🚧👷🚐</div>
+
+<h1>Terry's New Van Countdown</h1>
+
+<h2>One more job at a time...</h2>
+
+<div class="timer">
+
+<div class="box">
+<div id="days" class="number">0</div>
+<div class="label">Days</div>
+</div>
+
+<div class="box">
+<div id="hours" class="number">0</div>
+<div class="label">Hours</div>
+</div>
+
+<div class="box">
+<div id="minutes" class="number">0</div>
+<div class="label">Minutes</div>
+</div>
+
+<div class="box">
+<div id="seconds" class="number">0</div>
+<div class="label">Seconds</div>
+</div>
+
+</div>
+
+<div id="message" class="footer">
+🔨 Keep grafting... that new workhorse is getting closer!
+</div>
+
+</div>
+
+<script>
+
+// CHANGE THIS DATE
+const targetDate = new Date("2026-12-01T09:00:00").getTime();
+
+const timer = setInterval(function(){
+
+const now = new Date().getTime();
+const distance = targetDate - now;
+
+if(distance <= 0){
+    clearInterval(timer);
+    document.querySelector(".timer").style.display="none";
+    document.getElementById("message").innerHTML =
+    "🎉 Congratulations Terry! Time to pick up your new van! 🚐";
+    return;
+}
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+},1000);
+
+</script>
+
+</body>
+</html>
